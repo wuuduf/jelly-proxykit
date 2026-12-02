@@ -1443,9 +1443,8 @@ async function downloadResource() {
 
 function updateThemeButton() {
   const dark = document.documentElement.dataset.theme === "dark";
-  document.querySelector('meta[name="theme-color"]').content = dark
-    ? "#000000"
-    : "#efedf5";
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
   const button = document.getElementById("theme-toggle");
   button.innerHTML = icon(dark ? "moon" : "sun");
   button.setAttribute("aria-label", dark ? tr("切换到浅色模式", "Switch to light mode") : tr("切换到深色模式", "Switch to dark mode"));
@@ -1487,6 +1486,7 @@ document.addEventListener("click", (event) => {
   }
   const clientButton = event.target.closest("[data-client]");
   if (clientButton) {
+    setMainView("resources", false);
     state.client = clientButton.dataset.client;
     pendingResourceId = null;
     void ensureClientCatalogs(state.client);

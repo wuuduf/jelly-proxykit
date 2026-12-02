@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#efedf5" />
+    <meta name="theme-color" content="#f6f4ed" />
     <meta
       name="description"
       data-i18n-content="page.description"
@@ -21,12 +21,14 @@
     <meta name="twitter:description" content="一站收录 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 八款代理软件的规则与模块。发现、预览、复制，让每一次连接更从容。" />
     <meta name="twitter:image" content="https://lanxu-space.pages.dev/og-image.png" />
     <link rel="canonical" href="https://lanxu-space.pages.dev/" />
-    <title data-i18n="page.title">Lanxu Space · 让连接更从容</title>
+    <title data-i18n="page.title">Lanxu Space · 代理资源索引</title>
     <link rel="icon" href="favicon.ico?v=bars-a1" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
     <link rel="stylesheet" href="styles.css?v=optimized-2" />
-    <script src="i18n.js?v=optimized-2" defer></script>
+    <link rel="stylesheet" href="editorial.css?v=1" />
+    <link rel="stylesheet" href="catalog.css?v=1" />
+    <script src="i18n.js?v=editorial-1" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
     <script src="resource-metadata.js?v=optimized-2" defer></script>
@@ -39,7 +41,7 @@
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
     <script src="icon-source.js?v=icons-collection-2" defer></script>
-    <script src="app.js?v=optimized-4" defer></script>
+    <script src="app.js?v=editorial-1" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -53,14 +55,18 @@
             ><span class="brand-period">.</span></span
           >
         </a>
+        <nav class="main-nav floating-nav" aria-label="主导航" data-i18n-aria-label="nav.main">
+          <button class="nav-item active" data-nav="all" aria-current="page"><span data-icon="grid"></span><span class="nav-label" data-i18n="nav.discover">发现</span></button>
+          <button class="nav-item" data-nav="widget" hidden><span data-icon="window"></span><span class="nav-label" data-i18n="nav.widgets">小组件</span></button>
+          <button class="nav-item" data-nav="rule"><span data-icon="layers"></span><span class="nav-label" data-i18n="nav.rules">规则</span></button>
+          <button class="nav-item" data-nav="module"><span data-icon="box"></span><span class="nav-label" data-i18n="nav.modules">模块</span></button>
+          <button class="nav-item saved-nav" data-nav="saved"><span data-icon="bookmark"></span><span class="nav-label" data-i18n="nav.saved">收藏</span><span id="nav-saved-count" hidden>0</span></button>
+          <button class="nav-item" data-nav="icons"><span data-icon="image-stack"></span><span class="nav-label" data-i18n="nav.icons">图标集</span></button>
+        </nav>
         <div class="header-actions">
-          <button class="guide-link" data-guide>
-            <span data-i18n="header.guide">使用指南</span> <span data-icon="arrow-up-right"></span>
-          </button>
           <a class="guide-link" href="https://github.com/Valiumlove/MultiClientProxyCore" target="_blank" rel="noopener" aria-label="GitHub 仓库" style="text-decoration:none">
             <span>GitHub</span> <span data-icon="arrow-up-right"></span>
           </a>
-          <span class="header-caption" data-i18n="header.clients">八款客户端</span><span class="header-divider"></span>
           <label class="language-control">
             <select id="language-select" aria-label="选择网站语言" data-i18n-aria-label="header.language">
               <option value="zh-CN" lang="zh-CN">简体中文</option>
@@ -82,40 +88,30 @@
     <main>
       <section class="hero page-width" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow">
-          <span class="live-dot"></span> A LITTLE SPACE. BETTER CONNECTIONS.
-          </div>
-          <h1 id="hero-title" data-i18n-html="hero.title">让连接世界，<br />变得<span class="highlight">从容一点<span class="highlight-dot">.</span></span></h1>
-          <p class="hero-description" data-i18n-html="hero.description">
-            好用的规则、实用的模块、恰到好处的小组件。<br />为八款代理客户端，整理你的每一种连接。
-          </p>
-          <div class="client-switch" role="group" aria-label="选择客户端" data-i18n-aria-label="client.choose">
-            <button class="active" data-client="surge" aria-pressed="true"><img class="client-symbol" src="assets/clients/surge.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Surge</button>
-            <button data-client="egern" aria-pressed="false"><img class="client-symbol" src="assets/clients/egern.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Egern</button>
-            <button data-client="mihomo" aria-pressed="false"><img class="client-symbol" src="assets/clients/mihomo.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Mihomo<span class="new-badge">NEW</span></button>
-            <button data-client="quantumultx" aria-pressed="false"><img class="client-symbol" src="assets/clients/quantumultx.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Quantumult X</button>
-            <button data-client="loon" aria-pressed="false"><img class="client-symbol" src="assets/clients/loon.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Loon</button>
-            <button data-client="shadowrocket" aria-pressed="false"><img class="client-symbol" src="assets/clients/shadowrocket.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Shadowrocket</button>
-            <button data-client="stash" aria-pressed="false"><img class="client-symbol" src="assets/clients/stash.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Stash</button>
-            <!-- 必须用 singbox.png，换回 svg 在 iPhone 上不显示 -->
-            <button data-client="singbox" aria-pressed="false"><img class="client-symbol" src="assets/clients/singbox.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Sing-box</button>
-          </div>
+          <h1 id="hero-title" data-i18n-html="hero.title">代理资源<br /><span class="highlight">索引。</span></h1>
+          <p class="hero-description" data-i18n="hero.description">浏览八款代理客户端的规则、模块与小组件，按需预览、收藏或导入。</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#explore"
-              ><span data-i18n="hero.explore">发现好资源</span> <span data-icon="arrow-right"></span
-            ></a>
-            <button class="button button-text" data-guide>
-              <span data-icon="play-circle"></span> <span data-i18n="hero.how">如何使用</span>
-            </button>
-          </div>
-          <div class="hero-note">
-            <span data-icon="check-circle"></span> <span data-i18n="hero.open">开源可追溯</span>
-            <span class="note-dot">·</span> <span data-i18n="hero.copy">内容可复制</span>
-            <span class="note-dot">·</span> <span data-i18n="hero.combine">自由组合</span>
+            <button class="button button-dark" type="button" data-nav="all"><span data-i18n="hero.explore">浏览资源</span><span data-icon="arrow-right"></span></button>
+            <button class="button button-text" data-guide><span data-i18n="header.guide">使用指南</span><span data-icon="arrow-up-right"></span></button>
           </div>
         </div>
-
+        <div class="hero-art" aria-hidden="true"></div>
       </section>
+
+      <div class="client-panel page-width">
+        <span class="client-label" data-i18n="client.choose">选择客户端</span>
+        <div class="client-switch" role="group" aria-label="选择客户端" data-i18n-aria-label="client.choose">
+          <button class="active" data-client="surge" aria-pressed="true"><img class="client-symbol" src="assets/clients/surge.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Surge</button>
+          <button data-client="egern" aria-pressed="false"><img class="client-symbol" src="assets/clients/egern.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Egern</button>
+          <button data-client="mihomo" aria-pressed="false"><img class="client-symbol" src="assets/clients/mihomo.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Mihomo</button>
+          <button data-client="quantumultx" aria-pressed="false"><img class="client-symbol" src="assets/clients/quantumultx.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Quantumult X</button>
+          <button data-client="loon" aria-pressed="false"><img class="client-symbol" src="assets/clients/loon.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Loon</button>
+          <button data-client="shadowrocket" aria-pressed="false"><img class="client-symbol" src="assets/clients/shadowrocket.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Shadowrocket</button>
+          <button data-client="stash" aria-pressed="false"><img class="client-symbol" src="assets/clients/stash.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Stash</button>
+          <!-- 必须用 singbox.png，换回 svg 在 iPhone 上不显示 -->
+          <button data-client="singbox" aria-pressed="false"><img class="client-symbol" src="assets/clients/singbox.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Sing-box</button>
+        </div>
+      </div>
 
       <section
         class="resource-section page-width"
@@ -124,12 +120,10 @@
       >
         <div class="section-heading">
           <div>
-            <div class="section-eyebrow">CURATED FOR YOUR EVERYDAY</div>
             <h2 id="resource-title">
-              <span data-i18n="resources.title">好资源，刚好合你心意</span><span class="title-dot">.</span>
+              <span data-i18n="resources.title">资源目录</span>
             </h2>
           </div>
-          <p data-i18n="resources.subtitle">少一点折腾，多一点顺手。</p>
         </div>
         <div class="source-group" role="group" aria-label="资源来源" data-i18n-aria-label="resources.sources" hidden>
         <div class="upstream-bar">
@@ -294,7 +288,6 @@
       <section class="icons-view page-width" id="icons-view" aria-labelledby="icons-title" hidden>
         <div class="section-heading icons-heading">
           <div>
-            <div class="section-eyebrow" data-i18n="icons.eyebrow">A LITTLE COLOR FOR YOUR HOME SCREEN</div>
             <h2 id="icons-title" data-i18n="icons.title">图标集</h2>
           </div>
           <p data-icon-stats aria-live="polite" data-i18n="icons.loading">正在读取图标集目录…</p>
@@ -308,16 +301,6 @@
         <div class="resource-grid icons-grid" data-icon-grid aria-live="polite" aria-busy="true"></div>
       </section>
 
-      <section class="bottom-banner page-width">
-        <div class="banner-symbol"><span data-icon="command"></span></div>
-        <div>
-          <h2 data-i18n="banner.title">你的网络，你来定义。</h2>
-          <p data-i18n="banner.text">从一条规则开始，打造更合心意的连接体验。</p>
-        </div>
-        <button class="button button-dark" data-guide>
-          <span data-i18n="banner.start">开始使用</span> <span data-icon="arrow-up-right"></span>
-        </button>
-      </section>
     </main>
 
     <footer class="site-footer page-width">
@@ -498,14 +481,6 @@
       ></a>
     </dialog>
     <dialog id="icons-dialog" class="resource-dialog icons-dialog" aria-labelledby="icons-dialog-title"></dialog>
-    <nav class="main-nav floating-nav" aria-label="主导航" data-i18n-aria-label="nav.main">
-      <button class="nav-item active" data-nav="all" aria-current="page"><span data-icon="grid"></span><span class="nav-label" data-i18n="nav.discover">发现</span></button>
-      <button class="nav-item" data-nav="widget" hidden><span data-icon="window"></span><span class="nav-label" data-i18n="nav.widgets">小组件</span></button>
-      <button class="nav-item" data-nav="rule"><span data-icon="layers"></span><span class="nav-label" data-i18n="nav.rules">规则</span></button>
-      <button class="nav-item" data-nav="module"><span data-icon="box"></span><span class="nav-label" data-i18n="nav.modules">模块</span></button>
-      <button class="nav-item saved-nav" data-nav="saved"><span data-icon="bookmark"></span><span class="nav-label" data-i18n="nav.saved">收藏</span><span id="nav-saved-count" hidden>0</span></button>
-      <button class="nav-item" data-nav="icons"><span data-icon="image-stack"></span><span class="nav-label" data-i18n="nav.icons">图标集</span></button>
-    </nav>
     <div class="toast" id="toast" role="status" aria-live="polite">
       <span data-icon="check-circle"></span><span id="toast-message"></span>
     </div>
