@@ -1,6 +1,6 @@
 # Jelly ProxyKit · 代理资源索引
 
-Jelly 主站的代理工具箱，基于 [Lanxu Space](https://github.com/Valiumlove/lanxu-space) 自建维护。
+Jelly 主站的代理工具箱，由 [wuuduf](https://github.com/wuuduf) 维护。
 
 ![Jelly ProxyKit](og-image.png)
 
@@ -18,9 +18,10 @@ Jelly 主站的代理工具箱，基于 [Lanxu Space](https://github.com/Valiuml
 - 每日自动同步：规则、模块目录与快照每天刷新（10:00 / 20:00 北京时间两次）
 - 深色模式、双语界面、链接可分享定位到具体资源
 
-## 相关
+## 致谢
 
-- 规则引擎：[MultiClientProxyCore](https://github.com/Valiumlove/MultiClientProxyCore)
-- 作者主页：[@Valiumlove](https://github.com/Valiumlove)
+- 本站的前端和资源目录基于 Valiumlove 开发的 [Lanxu Space](https://github.com/Valiumlove/lanxu-space)。
+- 各代理客户端的规则索引与规则集来自 [MultiClientProxyCore](https://github.com/Valiumlove/MultiClientProxyCore)。
+- 图标集目录来自 [lanxu-icons](https://github.com/Valiumlove/lanxu-icons)。
 
 > 本站仅做公开资源的整理与索引，规则与模块版权归原作者所有。
