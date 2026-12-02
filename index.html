@@ -26,9 +26,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
     <link rel="stylesheet" href="styles.css?v=optimized-2" />
-    <link rel="stylesheet" href="editorial.css?v=1" />
-    <link rel="stylesheet" href="catalog.css?v=1" />
-    <script src="i18n.js?v=editorial-1" defer></script>
+    <link rel="stylesheet" href="editorial.css?v=directory-2" />
+    <link rel="stylesheet" href="catalog.css?v=directory-2" />
+    <script src="i18n.js?v=directory-2" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
     <script src="resource-metadata.js?v=optimized-2" defer></script>
@@ -41,12 +41,12 @@
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
     <script src="icon-source.js?v=icons-collection-2" defer></script>
-    <script src="app.js?v=editorial-1" defer></script>
+    <script src="app.js?v=directory-2" defer></script>
   </head>
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a href="#" class="brand" aria-label="Lanxu Space 首页" data-i18n-aria-label="brand.home">
+        <a href="index.html" class="brand" aria-label="Lanxu Space 首页" data-i18n-aria-label="brand.home">
           <span class="brand-mark" aria-hidden="true"
             ><i></i><i></i><i></i
           ></span>
@@ -56,15 +56,13 @@
           >
         </a>
         <nav class="main-nav floating-nav" aria-label="主导航" data-i18n-aria-label="nav.main">
-          <button class="nav-item active" data-nav="all" aria-current="page"><span data-icon="grid"></span><span class="nav-label" data-i18n="nav.discover">发现</span></button>
-          <button class="nav-item" data-nav="widget" hidden><span data-icon="window"></span><span class="nav-label" data-i18n="nav.widgets">小组件</span></button>
-          <button class="nav-item" data-nav="rule"><span data-icon="layers"></span><span class="nav-label" data-i18n="nav.rules">规则</span></button>
-          <button class="nav-item" data-nav="module"><span data-icon="box"></span><span class="nav-label" data-i18n="nav.modules">模块</span></button>
+          <button class="nav-item active" data-nav="all" aria-current="page"><span data-icon="grid"></span><span class="nav-label" data-i18n="nav.discover">目录</span></button>
           <button class="nav-item saved-nav" data-nav="saved"><span data-icon="bookmark"></span><span class="nav-label" data-i18n="nav.saved">收藏</span><span id="nav-saved-count" hidden>0</span></button>
           <button class="nav-item" data-nav="icons"><span data-icon="image-stack"></span><span class="nav-label" data-i18n="nav.icons">图标集</span></button>
         </nav>
         <div class="header-actions">
-          <a class="guide-link" href="https://github.com/Valiumlove/MultiClientProxyCore" target="_blank" rel="noopener" aria-label="GitHub 仓库" style="text-decoration:none">
+          <button type="button" class="guide-link header-guide" data-guide aria-label="使用指南" data-i18n-aria-label="header.guide"><span data-icon="info"></span><span data-i18n="header.guide">使用指南</span></button>
+          <a class="guide-link repo-link" href="https://github.com/Valiumlove/MultiClientProxyCore" target="_blank" rel="noopener" aria-label="GitHub 仓库" style="text-decoration:none">
             <span>GitHub</span> <span data-icon="arrow-up-right"></span>
           </a>
           <label class="language-control">
@@ -86,45 +84,26 @@
     </header>
 
     <main>
-      <section class="hero page-width" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title" data-i18n-html="hero.title">代理资源<br /><span class="highlight">索引。</span></h1>
-          <p class="hero-description" data-i18n="hero.description">浏览八款代理客户端的规则、模块与小组件，按需预览、收藏或导入。</p>
-          <div class="hero-actions">
-            <button class="button button-dark" type="button" data-nav="all"><span data-i18n="hero.explore">浏览资源</span><span data-icon="arrow-right"></span></button>
-            <button class="button button-text" data-guide><span data-i18n="header.guide">使用指南</span><span data-icon="arrow-up-right"></span></button>
+      <section class="resource-section page-width" id="explore" aria-labelledby="hero-title">
+        <header class="directory-masthead">
+          <div class="hero-copy">
+            <h1 id="hero-title" data-i18n-html="hero.title">代理资源<span class="highlight">索引。</span></h1>
+            <p data-i18n="hero.description">查找适用于当前客户端的规则、模块与小组件。</p>
           </div>
-        </div>
-        <div class="hero-art" aria-hidden="true"></div>
-      </section>
-
-      <div class="client-panel page-width">
-        <span class="client-label" data-i18n="client.choose">选择客户端</span>
-        <div class="client-switch" role="group" aria-label="选择客户端" data-i18n-aria-label="client.choose">
-          <button class="active" data-client="surge" aria-pressed="true"><img class="client-symbol" src="assets/clients/surge.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Surge</button>
-          <button data-client="egern" aria-pressed="false"><img class="client-symbol" src="assets/clients/egern.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Egern</button>
-          <button data-client="mihomo" aria-pressed="false"><img class="client-symbol" src="assets/clients/mihomo.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Mihomo</button>
-          <button data-client="quantumultx" aria-pressed="false"><img class="client-symbol" src="assets/clients/quantumultx.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Quantumult X</button>
-          <button data-client="loon" aria-pressed="false"><img class="client-symbol" src="assets/clients/loon.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Loon</button>
-          <button data-client="shadowrocket" aria-pressed="false"><img class="client-symbol" src="assets/clients/shadowrocket.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Shadowrocket</button>
-          <button data-client="stash" aria-pressed="false"><img class="client-symbol" src="assets/clients/stash.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Stash</button>
-          <!-- 必须用 singbox.png，换回 svg 在 iPhone 上不显示 -->
-          <button data-client="singbox" aria-pressed="false"><img class="client-symbol" src="assets/clients/singbox.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Sing-box</button>
-        </div>
-      </div>
-
-      <section
-        class="resource-section page-width"
-        id="explore"
-        aria-labelledby="resource-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="resource-title">
-              <span data-i18n="resources.title">资源目录</span>
-            </h2>
-          </div>
-        </div>
+          <div class="directory-art" aria-hidden="true"></div>
+          <label class="search-box directory-search"
+            ><span data-icon="search"></span
+            ><input
+              id="search-input"
+              type="search"
+              placeholder="搜索组件、规则、模块…"
+              data-i18n-placeholder="resources.search"
+              autocomplete="off"
+              aria-label="搜索组件、规则、模块"
+              data-i18n-aria-label="resources.searchLabel"
+            /><kbd><span id="shortcut-key">⌘</span> K</kbd></label
+          >
+        </header>
         <div class="source-group" role="group" aria-label="资源来源" data-i18n-aria-label="resources.sources" hidden>
         <div class="upstream-bar">
           <span class="upstream-icon" data-icon="github"></span>
@@ -175,91 +154,92 @@
           <button id="refresh-mihomo-upstream"><span data-icon="download"></span> <span data-i18n="source.refresh">刷新目录</span></button>
         </div>
         </div>
-        <div class="resource-toolbar">
-          <div class="resource-tabs" role="tablist" aria-label="资源类型" data-i18n-aria-label="resources.types">
-            <button
-              class="resource-tab active"
-              role="tab"
-              aria-selected="true"
-              data-type="all"
-              aria-controls="resource-grid"
-            >
-              <span data-i18n="resources.all">全部资源</span> <span id="all-count">…</span>
-            </button>
-            <button class="resource-tab" role="tab" aria-selected="false" data-type="widget" aria-controls="resource-grid" hidden><span data-i18n="resources.widgets">小组件</span> <span id="widget-count">…</span></button>
-            <button
-              class="resource-tab"
-              role="tab"
-              aria-selected="false"
-              data-type="rule"
-              aria-controls="resource-grid"
-            >
-              <span data-i18n="resources.rules">规则集</span> <span id="rule-count">…</span>
-            </button>
-            <button
-              class="resource-tab"
-              role="tab"
-              aria-selected="false"
-              data-type="module"
-              aria-controls="resource-grid"
-            >
-              <span data-i18n="resources.modules">功能模块</span> <span id="module-count">…</span>
-            </button>
-          </div>
-          <label class="search-box"
-            ><span data-icon="search"></span
-            ><input
-              id="search-input"
-              type="search"
-              placeholder="搜索组件、规则、模块…"
-              data-i18n-placeholder="resources.search"
-              autocomplete="off"
-              aria-label="搜索组件、规则、模块"
-              data-i18n-aria-label="resources.searchLabel"
-            /><kbd><span id="shortcut-key">⌘</span> K</kbd></label
-          >
-        </div>
         <div class="collection-layout">
-          <aside class="sidebar" aria-label="资源分类" data-i18n-aria-label="resources.categories">
-            <div class="sidebar-label" data-i18n="resources.browseCategories">浏览分类</div>
-            <div class="category-list" id="category-list"></div>
-            <div class="sidebar-line"></div>
-            <button id="saved-filter" class="category-button saved-filter">
-              <span data-icon="bookmark"></span><span data-i18n="resources.saved">我的收藏</span
-              ><span class="category-count" id="saved-count">0</span>
-            </button>
-            <div class="sidebar-tip">
-              <span class="tip-symbol" data-icon="sparkles"></span>
-              <h3 data-i18n="resources.tipTitle">从容配置，轻松上手</h3>
-              <p data-i18n-html="resources.tipText">几步了解你的新资源<br />如何在客户端中使用。</p>
-              <button data-guide>
-                <span data-i18n="resources.viewGuide">查看使用指南</span> <span data-icon="arrow-up-right"></span>
-              </button>
+          <aside class="sidebar" aria-label="筛选资源" data-i18n-aria-label="resources.filters">
+            <div class="filter-field">
+              <label for="client-select" data-i18n="client.choose">客户端</label>
+              <div class="select-box client-select-box">
+                <img id="client-icon" src="assets/clients/surge.png" width="20" height="20" alt="" />
+                <select id="client-select">
+                  <option value="surge" data-icon-src="assets/clients/surge.png">Surge</option>
+                  <option value="egern" data-icon-src="assets/clients/egern.png">Egern</option>
+                  <option value="mihomo" data-icon-src="assets/clients/mihomo.jpg">Mihomo</option>
+                  <option value="quantumultx" data-icon-src="assets/clients/quantumultx.jpg">Quantumult X</option>
+                  <option value="loon" data-icon-src="assets/clients/loon.jpg">Loon</option>
+                  <option value="shadowrocket" data-icon-src="assets/clients/shadowrocket.jpg">Shadowrocket</option>
+                  <option value="stash" data-icon-src="assets/clients/stash.jpg">Stash</option>
+                  <!-- 必须用 singbox.png，换回 svg 在 iPhone 上不显示 -->
+                  <option value="singbox" data-icon-src="assets/clients/singbox.png">Sing-box</option>
+                </select>
+                <span data-icon="chevron-down" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="filter-field mobile-category">
+              <label for="category-select" data-i18n="resources.categories">分类</label>
+              <div class="select-box">
+                <select id="category-select"><option value="all" data-i18n="resources.all">全部资源</option></select>
+                <span data-icon="chevron-down" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="desktop-categories">
+              <h2 data-i18n="resources.categories">分类</h2>
+              <div class="category-list" id="category-list"></div>
             </div>
           </aside>
           <div class="resource-content">
-            <div class="results-bar">
-              <div>
-                <span id="results-label">全部资源</span
-                ><span class="results-total" id="results-total">读取目录中</span
-                ><button id="clear-filters" hidden>
-                  <span data-i18n="resources.clear">清除筛选</span> <span data-icon="x"></span>
+            <div class="resource-toolbar">
+              <div class="results-bar">
+                <div class="result-heading">
+                  <h2 id="results-label">全部资源</h2>
+                  <span class="results-total" id="results-total">读取目录中</span>
+                  <button id="clear-filters" hidden><span data-i18n="resources.clear">清除筛选</span><span data-icon="x"></span></button>
+                </div>
+                <label class="sort-control"
+                  ><span data-icon="sliders"></span
+                  ><select id="sort-select" aria-label="资源排序" data-i18n-aria-label="resources.sort">
+                    <option value="recommended" data-i18n="sort.recommended">常用优先</option>
+                    <option value="latest" data-i18n="sort.latest">最近更新</option>
+                    <option value="name" data-i18n="sort.name">名称排序</option>
+                    <option value="type" data-i18n="sort.type">类型排序</option></select
+                  ><span data-icon="chevron-down"></span
+                ></label>
+              </div>
+              <div class="resource-tabs" role="tablist" aria-label="资源类型" data-i18n-aria-label="resources.types">
+                <button
+                  class="resource-tab active"
+                  role="tab"
+                  aria-selected="true"
+                  data-type="all"
+                  aria-controls="resource-grid"
+                >
+                  <span data-i18n="resources.tabAll">全部</span> <span id="all-count">…</span>
+                </button>
+                <button class="resource-tab" role="tab" aria-selected="false" data-type="widget" aria-controls="resource-grid" hidden><span data-i18n="resources.widgets">小组件</span> <span id="widget-count">…</span></button>
+                <button
+                  class="resource-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-type="rule"
+                  aria-controls="resource-grid"
+                >
+                  <span data-i18n="resources.rules">规则集</span> <span id="rule-count">…</span>
+                </button>
+                <button
+                  class="resource-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-type="module"
+                  aria-controls="resource-grid"
+                >
+                  <span data-i18n="resources.modules">功能模块</span> <span id="module-count">…</span>
                 </button>
               </div>
-              <label class="sort-control"
-                ><span data-icon="sliders"></span
-                ><select id="sort-select" aria-label="资源排序" data-i18n-aria-label="resources.sort">
-                  <option value="recommended" data-i18n="sort.recommended">常用优先</option>
-                  <option value="latest" data-i18n="sort.latest">最近更新</option>
-                  <option value="name" data-i18n="sort.name">名称排序</option>
-                  <option value="type" data-i18n="sort.type">类型排序</option></select
-                ><span data-icon="chevron-down"></span
-              ></label>
             </div>
             <div
               class="resource-grid"
               id="resource-grid"
               role="tabpanel"
+              aria-labelledby="results-label"
               aria-live="polite"
             ></div>
             <div class="empty-state" id="empty-state" hidden>
@@ -288,7 +268,7 @@
       <section class="icons-view page-width" id="icons-view" aria-labelledby="icons-title" hidden>
         <div class="section-heading icons-heading">
           <div>
-            <h2 id="icons-title" data-i18n="icons.title">图标集</h2>
+            <h1 id="icons-title" data-i18n="icons.title">图标集</h1>
           </div>
           <p data-icon-stats aria-live="polite" data-i18n="icons.loading">正在读取图标集目录…</p>
         </div>
@@ -304,7 +284,7 @@
     </main>
 
     <footer class="site-footer page-width">
-      <a href="#" class="brand footer-brand"
+      <a href="index.html" class="brand footer-brand"
         ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
         ><span
           >lanxu<span class="brand-light">space</span

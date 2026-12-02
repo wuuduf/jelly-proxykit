@@ -183,21 +183,22 @@ function commitViewChange(mode = "push") {
   writeViewUrl(mode);
 }
 
+function renderMainNavigation() {
+  const current = activeMainView === "icons" ? "icons" : state.savedOnly ? "saved" : "all";
+  document.querySelectorAll(".main-nav [data-nav]").forEach((button) => {
+    const active = button.dataset.nav === current;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+}
+
 function setMainView(view, scroll = true) {
   activeMainView = view === "icons" ? "icons" : "resources";
   const iconsView = activeMainView === "icons";
   document.getElementById("explore").hidden = iconsView;
   document.getElementById("icons-view").hidden = !iconsView;
-  document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
-    const active = iconsView
-      ? button.dataset.nav === "icons"
-      : state.savedOnly
-        ? button.dataset.nav === "saved"
-        : button.dataset.nav === state.type;
-    button.classList.toggle("active", active);
-    if (active) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
-  });
+  renderMainNavigation();
   if (iconsView) {
     iconSource?.render();
     if (scroll) siteMotion.scrollTo(document.getElementById("icons-view"));
@@ -240,6 +241,11 @@ try {
 }
 
 const searchInput = document.getElementById("search-input");
+const clientSelect = document.getElementById("client-select");
+const clientIcon = document.getElementById("client-icon");
+const categoryList = document.getElementById("category-list");
+const categorySelect = document.getElementById("category-select");
+let lastCategoryOptions = "";
 const resourceGrid = document.getElementById("resource-grid");
 const resourceDialog = document.getElementById("resource-dialog");
 const guideDialog = document.getElementById("guide-dialog");
@@ -274,18 +280,19 @@ function clientName(resource) {
   }[resourceClient(resource)];
 }
 
+const clientResourceTypes = {
+  surge: ["rule", "module"],
+  egern: ["widget", "rule", "module"],
+  mihomo: ["rule"],
+  loon: ["rule", "module"],
+  quantumultx: ["rule", "module"],
+  shadowrocket: ["rule", "module"],
+  singbox: ["rule"],
+  stash: ["rule", "module"],
+};
+
 function supportsResourceType(type) {
-  const types = {
-    surge: ["rule", "module"],
-    egern: ["widget", "rule", "module"],
-    mihomo: ["rule"],
-    loon: ["rule", "module"],
-    quantumultx: ["rule", "module"],
-    shadowrocket: ["rule", "module"],
-    singbox: ["rule"],
-    stash: ["rule", "module"],
-  };
-  return type === "all" || (types[state.client] || []).includes(type);
+  return type === "all" || clientResourceTypes[state.client].includes(type);
 }
 
 function matchesClient(resource) {
@@ -384,67 +391,81 @@ function resourceMarkup(resource) {
   const id = escapeHtml(resource.id);
   const name = escapeHtml(view.name);
   const brand = getResourceBrand(resource);
-  const provenance = resource.author
-    ? [resource.author, resource.version].filter(Boolean).join(" · ")
-    : resource.sourceUrl ? "" : tr("本地配置示例", "Local example");
-  const meta = resource.type === "rule" && Number.isFinite(resource.lineCount)
-    ? tr("{count} 条规则", "{count} rules", { count: formatNumber(resource.lineCount) }) : resourceExtension(resource);
+  const detail = resource.type === "rule" && Number.isFinite(resource.lineCount)
+    ? tr("{count} 条规则", "{count} rules", { count: formatNumber(resource.lineCount) })
+    : resource.author || resourceExtension(resource);
   const installUrl = resourceInstallUrl(resource);
   const importLabel = tr("一键导入", "Import");
   const importTitle = tr("在 {client} 中导入 {name}", "Import {name} into {client}", { client: clientName(resource), name: view.name });
   return `<article class="resource-card" data-resource="${id}" data-resource-category="${escapeHtml(resource.category)}">
     <div class="card-body">
-      <div class="card-top">
-        <div class="resource-icon${brand ? " has-brand-icon" : ""}${resource.thumbnailUrl ? " has-thumbnail" : ""}" style="--icon-bg:${resource.background};--icon-color:${resource.color}">${resourceIconMarkup(resource, brand)}</div>
-        <div class="card-top-right">
-          <span class="type-label ${resource.type}">${typeLabel(resource)}</span>
-          <button class="favorite-button ${isSaved ? "saved" : ""}" data-save="${id}" aria-label="${escapeHtml(isSaved ? tr("取消收藏 {name}", "Unsave {name}", { name: view.name }) : tr("收藏 {name}", "Save {name}", { name: view.name }))}" aria-pressed="${isSaved}">${icon("bookmark")}</button>
+      <div class="entry-heading">
+        <div class="resource-icon${brand ? " has-brand-icon" : ""}${resource.thumbnailUrl ? " has-thumbnail" : ""}" aria-hidden="true" style="--icon-bg:${resource.background};--icon-color:${resource.color}">${resourceIconMarkup(resource, brand)}</div>
+        <div class="entry-identity">
+          <h3 class="card-title"><button class="card-title-button" data-preview="${id}">${name}</button></h3>
+          <p class="entry-byline">${escapeHtml(typeName(resource))} · ${escapeHtml(detail)}</p>
         </div>
+        <button class="favorite-button ${isSaved ? "saved" : ""}" data-save="${id}" aria-label="${escapeHtml(isSaved ? tr("取消收藏 {name}", "Unsave {name}", { name: view.name }) : tr("收藏 {name}", "Save {name}", { name: view.name }))}" aria-pressed="${isSaved}">${icon("bookmark")}</button>
       </div>
-      <button class="card-title-button" data-preview="${id}"><h3 class="card-title">${name}${resource.featured ? `<span class="featured-label">${tr("常用", "Popular")}</span>` : ""}</h3></button>
       <p class="card-description">${escapeHtml(view.description)}</p>
-      <div class="card-tags">${view.tags.map((tag) => `<span class="card-tag">${escapeHtml(tag)}</span>`).join("")}</div>
-      <p class="card-provenance"><span class="client-badge ${resourceClient(resource)}">${clientName(resource)}</span>${provenance ? `<span>${escapeHtml(provenance)}</span>` : ""}</p>
     </div>
-    <div class="card-footer${installUrl ? " has-import" : ""}">
-      <span class="card-meta">${icon("file")}${escapeHtml(meta)}</span>
-      <div class="card-actions">
-        <button class="preview-button" data-preview="${id}">${tr("查看配置", "View config")}</button>
-        <button class="copy-button" data-copy="${id}">${icon("copy")}${resource.sourceUrl ? tr("复制链接", "Copy link") : tr("复制配置", "Copy config")}</button>
-      </div>
+    <div class="card-footer entry-actions">
+      <button class="preview-button" data-preview="${id}">${tr("查看配置", "View config")}</button>
+      <button class="copy-button" data-copy="${id}">${icon("copy")}${resource.sourceUrl ? tr("复制链接", "Copy link") : tr("复制配置", "Copy config")}</button>
       ${installUrl ? `<a class="card-import-button" data-import="${id}" href="${escapeHtml(installUrl)}" title="${escapeHtml(importTitle)}" aria-label="${escapeHtml(`${importLabel} · ${importTitle}`)}">${icon("arrow-up-right")}${importLabel}</a>` : ""}
     </div>
   </article>`;
 }
 
-function renderCategories() {
-  document.getElementById("category-list").innerHTML = categories
-    .map((category) => {
-      const count = resources.filter(
-        (resource) =>
-          matchesClient(resource) &&
-          (category.id === "all" || resource.category === category.id) &&
-          (state.type === "all" || resource.type === state.type),
-      ).length;
-      if (!count && category.id !== "all" && category.id !== state.category) return "";
-      return `<button class="category-button ${state.category === category.id && !state.savedOnly ? "active" : ""}" data-category="${category.id}" aria-pressed="${state.category === category.id && !state.savedOnly}">
-      <span class="category-glyph" aria-hidden="true">${icon(category.icon)}</span><span>${escapeHtml(localizedCategoryName(category))}</span><span class="category-count">${formatNumber(count)}</span>
+function renderCategories(matchingResources) {
+  const counts = new Map([["all", 0]]);
+  for (const resource of matchingResources) {
+    if (state.type !== "all" && resource.type !== state.type) continue;
+    counts.set("all", counts.get("all") + 1);
+    counts.set(resource.category, (counts.get(resource.category) || 0) + 1);
+  }
+  let buttons = "";
+  let options = "";
+  for (const category of categories) {
+    const count = counts.get(category.id) || 0;
+    if (!count && category.id !== "all" && category.id !== state.category) continue;
+    const name = escapeHtml(localizedCategoryName(category));
+    const total = formatNumber(count);
+    buttons += `<button class="category-button" data-category="${category.id}">
+      <span class="category-glyph" aria-hidden="true">${icon(category.icon)}</span><span>${name}</span><span class="category-count">${total}</span>
     </button>`;
-    })
-    .join("");
+    options += `<option value="${category.id}">${name} (${total})</option>`;
+  }
+  if (lastCategoryOptions !== options) {
+    categoryList.innerHTML = buttons;
+    categorySelect.innerHTML = options;
+    lastCategoryOptions = options;
+  }
+  for (const button of categoryList.children) {
+    const active = button.dataset.category === state.category;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+  categorySelect.value = state.category;
 }
 
+const searchTextByResource = new WeakMap();
+
 function resourceSearchText(resource) {
+  const cached = searchTextByResource.get(resource);
+  if (cached !== undefined) return cached;
   const english = resourceI18n(resource, "en");
   const typeTerms = {
     rule: "rules rule sets 规则集",
     module: resourceClient(resource) === "quantumultx" ? "rewrites 重写" : resourceClient(resource) === "stash" ? "overrides 覆写 模块" : resourceClient(resource) === "loon" ? "plugins 插件" : "modules 功能模块",
     widget: "widgets 小组件",
   };
-  return [clientName(resource), resource.name, resource.description, ...resource.tags,
+  const text = [clientName(resource), resource.name, resource.description, ...resource.tags,
     resource.type, typeTerms[resource.type] || "", resource.filename, resource.author || "",
     resource.searchText || "", english.name, english.description, ...english.tags,
     english.searchText || ""].join(" ").toLocaleLowerCase();
+  searchTextByResource.set(resource, text);
+  return text;
 }
 
 function renderCatalogStatuses() {
@@ -493,16 +514,18 @@ function renderResources() {
       : state.client === "surge"
         ? catalogLoading || moduleCatalogLoading
         : additionalCatalogLoading[state.client] || yfamilyCatalogLoading[state.client]);
-  const loading = refreshing && !resources.some((resource) => matchesClient(resource) &&
-    (state.type === "all" || resource.type === state.type));
-  const visible = resources.filter(
+  const clientResources = resources.filter(matchesClient);
+  const loading = refreshing && !clientResources.some((resource) =>
+    state.type === "all" || resource.type === state.type);
+  const matchingResources = clientResources.filter(
     (resource) =>
-      matchesClient(resource) &&
-      (state.type === "all" || resource.type === state.type) &&
-      (state.category === "all" || resource.category === state.category) &&
       (!state.savedOnly || saved.has(resource.id)) &&
-      (!query || resourceSearchText(resource).includes(query)),
+      (!query || resourceSearchText(resource).includes(query))
   );
+  const categoryResources = matchingResources.filter((resource) =>
+    state.category === "all" || resource.category === state.category);
+  const visible = categoryResources.filter((resource) =>
+    state.type === "all" || resource.type === state.type);
   if (state.sort === "name")
     visible.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
   if (state.sort === "type")
@@ -546,19 +569,20 @@ function renderResources() {
     tr("{count} 个资源", "{count} resources", { count: formatNumber(visible.length) });
   document.getElementById("results-label").textContent = state.savedOnly
     ? tr("我的收藏", "Saved resources")
+    : query ? tr("搜索结果", "Search results")
     : state.category !== "all"
       ? localizedCategoryName(categories.find((category) => category.id === state.category) || categories[0])
-      : state.type === "all" ? tr("全部资源", "All resources") : typeName({ type: state.type });
+      : state.type === "all" ? tr("{client} 资源", "{client} resources", { client: clientName({ client: state.client }) }) : typeName({ type: state.type });
   document.getElementById("clear-filters").hidden =
     state.type === "all" &&
     state.category === "all" &&
-    !state.savedOnly &&
     !query;
   document.getElementById("pagination").hidden = pageCount <= 1;
   document.getElementById("page-summary").textContent =
     tr("第 {page} / {total} 页", "Page {page} / {total}", { page: displayPage, total: pageCount });
   document.getElementById("previous-page").disabled = state.page <= 1;
   document.getElementById("next-page").disabled = state.page >= pageCount;
+  document.querySelector(".resource-tabs").hidden = clientResourceTypes[state.client].length <= 1;
   document.querySelectorAll("[data-type]").forEach((button) => {
     button.hidden = !supportsResourceType(button.dataset.type);
     if (button.dataset.type === "module") {
@@ -571,44 +595,17 @@ function renderResources() {
     button.classList.toggle("active", active);
     button.setAttribute("aria-selected", String(active));
   });
-  document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
-    button.hidden = button.dataset.nav !== "saved" && button.dataset.nav !== "icons" && !supportsResourceType(button.dataset.nav);
-    if (button.dataset.nav === "module") {
-      const label = button.querySelector(".nav-label");
-      if (label) label.textContent = typeName({ type: "module", client: state.client });
-      const glyph = button.querySelector("[data-icon]");
-      if (glyph) glyph.innerHTML = icon(state.client === "quantumultx" ? "repeat" : state.client === "stash" ? "sliders" : "box");
-    }
-    const active = activeMainView === "icons"
-      ? button.dataset.nav === "icons"
-      : state.savedOnly
-        ? button.dataset.nav === "saved"
-        : button.dataset.nav === state.type;
-    button.classList.toggle("active", active);
-    if (active) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
-  });
-  document.querySelectorAll("[data-client]").forEach((button) => {
-    const active = button.dataset.client === state.client;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  const clientResources = resources.filter(matchesClient);
+  renderMainNavigation();
+  clientSelect.value = state.client;
+  const iconSrc = clientSelect.selectedOptions[0].dataset.iconSrc;
+  if (clientIcon.getAttribute("src") !== iconSrc) clientIcon.setAttribute("src", iconSrc);
   const availableSaved = clientResources.filter((resource) =>
     saved.has(resource.id),
   ).length;
-  document.getElementById("saved-count").textContent = availableSaved;
   document.getElementById("nav-saved-count").textContent = availableSaved;
   document.getElementById("nav-saved-count").hidden = !availableSaved;
-  document
-    .getElementById("saved-filter")
-    .classList.toggle("active", state.savedOnly);
-  document
-    .getElementById("saved-filter")
-    .setAttribute("aria-pressed", String(state.savedOnly));
-  const counts = { all: clientResources.length };
-  for (const type of ["rule", "module", "widget"])
-    counts[type] = clientResources.filter((resource) => resource.type === type).length;
+  const counts = { all: categoryResources.length, rule: 0, module: 0, widget: 0 };
+  for (const resource of categoryResources) counts[resource.type]++;
   for (const [type, count] of Object.entries(counts)) {
     const element = document.getElementById(`${type}-count`);
     if (element) element.textContent = formatNumber(count);
@@ -620,7 +617,7 @@ function renderResources() {
       bar.classList.contains("egern-hub-source-bar") ? "egern" : "surge";
     bar.hidden = state.client !== sourceClient;
   });
-  renderCategories();
+  renderCategories(matchingResources);
   siteMotion.observe(resourceGrid);
 }
 
@@ -879,16 +876,20 @@ async function loadModules() {
   }
 }
 
-function resetFilters(commit = true) {
+function resetFilters() {
   Object.assign(state, {
     type: "all",
     category: "all",
     query: "",
-    savedOnly: false,
     page: 1,
   });
   searchInput.value = "";
-  if (commit) commitViewChange();
+}
+
+function selectCategory(category) {
+  state.category = category;
+  state.page = 1;
+  commitViewChange();
 }
 
 function toast(message) {
@@ -1470,38 +1471,22 @@ document.addEventListener("click", (event) => {
   const previewButton = event.target.closest("[data-preview]");
   if (previewButton) openResource(previewButton.dataset.preview);
   const categoryButton = event.target.closest("[data-category]");
-  if (categoryButton) {
-    Object.assign(state, {
-      category: categoryButton.dataset.category,
-      savedOnly: false,
-      page: 1,
-    });
-    commitViewChange();
-  }
+  if (categoryButton) selectCategory(categoryButton.dataset.category);
   const typeButton = event.target.closest("[data-type]");
   if (typeButton && supportsResourceType(typeButton.dataset.type)) {
     state.type = typeButton.dataset.type;
     state.page = 1;
     commitViewChange();
   }
-  const clientButton = event.target.closest("[data-client]");
-  if (clientButton) {
-    setMainView("resources", false);
-    state.client = clientButton.dataset.client;
-    pendingResourceId = null;
-    void ensureClientCatalogs(state.client);
-    resetFilters();
-  }
   const navButton = event.target.closest("[data-nav]");
   if (navButton?.dataset.nav === "icons") {
     setMainView("icons");
     return;
   }
-  if (navButton && (navButton.dataset.nav === "saved" || supportsResourceType(navButton.dataset.nav))) {
+  if (navButton && ["all", "saved"].includes(navButton.dataset.nav)) {
     setMainView("resources", false);
-    resetFilters(false);
-    if (navButton.dataset.nav === "saved") state.savedOnly = true;
-    else state.type = navButton.dataset.nav;
+    resetFilters();
+    state.savedOnly = navButton.dataset.nav === "saved";
     commitViewChange();
     siteMotion.scrollTo(document.getElementById("explore"));
   }
@@ -1515,6 +1500,16 @@ document.addEventListener("click", (event) => {
   if (detailTab) setDetailTab(detailTab.dataset.detailTab);
 });
 
+clientSelect.addEventListener("change", () => {
+  if (activeMainView === "icons") state.savedOnly = false;
+  setMainView("resources", false);
+  state.client = clientSelect.value;
+  pendingResourceId = null;
+  resetFilters();
+  void ensureClientCatalogs(state.client);
+  commitViewChange();
+});
+categorySelect.addEventListener("change", () => selectCategory(categorySelect.value));
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
   state.page = 1;
@@ -1525,16 +1520,15 @@ document.getElementById("sort-select").addEventListener("change", (event) => {
   state.page = 1;
   commitViewChange();
 });
-document.getElementById("saved-filter").addEventListener("click", () => {
-  state.savedOnly = !state.savedOnly;
-  state.category = "all";
-  state.page = 1;
+document.getElementById("clear-filters").addEventListener("click", () => {
+  resetFilters();
   commitViewChange();
 });
-document
-  .getElementById("clear-filters")
-  .addEventListener("click", resetFilters);
-document.getElementById("empty-reset").addEventListener("click", resetFilters);
+document.getElementById("empty-reset").addEventListener("click", () => {
+  resetFilters();
+  state.savedOnly = false;
+  commitViewChange();
+});
 document
   .getElementById("refresh-upstream")
   .addEventListener("click", loadCatalog);
@@ -1820,6 +1814,7 @@ window.addEventListener("popstate", () => {
   restoringUrl = true;
   try {
     readViewUrl();
+    if (activeMainView === "icons") setMainView("resources", false);
     if (resourceDialog.open && selectedResource?.id !== pendingResourceId) resourceDialog.close();
     searchInput.value = state.query;
     document.getElementById("sort-select").value = state.sort;
