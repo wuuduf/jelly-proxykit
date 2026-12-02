@@ -1,9 +1,8 @@
-# Lanxu Space · 让连接更从容
+# Jelly ProxyKit · 代理资源索引
 
-[![Website](https://img.shields.io/badge/在线访问-lanxu--space.pages.dev-007aff)](https://lanxu-space.pages.dev)
-[![Stars](https://img.shields.io/github/stars/Valiumlove/lanxu-space?style=flat)](https://github.com/Valiumlove/lanxu-space/stargazers)
+Jelly 主站的代理工具箱，基于 [Lanxu Space](https://github.com/Valiumlove/lanxu-space) 自建维护。
 
-![Lanxu Space](og-image.png)
+![Jelly ProxyKit](og-image.png)
 
 一站收录 **Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash、Sing-box** 八款 iOS 代理软件的**规则、模块与重写**：在线搜索、分类筛选、一键导入，手机上也能舒服地用。
 

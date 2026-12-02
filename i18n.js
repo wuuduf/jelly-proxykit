@@ -4,9 +4,9 @@
 
   const STORAGE_KEY = "lanxu-space-language";
   const messages = {
-    "page.title": ["Lanxu Space · 代理资源索引", "Lanxu Space · Proxy resource index"],
-    "page.description": ["整理 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 规则及资源。发现、预览、收藏，让每一次连接更从容。", "Explore rules and resources for Surge, Egern, Mihomo, Quantumult X, Loon, Shadowrocket, Stash and Sing-box."],
-    "brand.home": ["Lanxu Space 首页", "Lanxu Space home"],
+    "page.title": ["Jelly ProxyKit · 代理资源索引", "Jelly ProxyKit · Proxy resource index"],
+    "page.description": ["Jelly 的代理工具箱，收录八款代理客户端的规则、模块与小组件，支持搜索、预览和导入。", "Jelly’s proxy toolkit for finding, previewing and importing rules, modules and widgets across eight proxy clients."],
+    "brand.home": ["Jelly ProxyKit 首页", "Jelly ProxyKit home"],
     "header.guide": ["使用指南", "Guide"],
     "header.language": ["选择网站语言", "Choose site language"],
     "hero.title": ["代理资源<span class=\"highlight\">索引。</span>", "Proxy resource <span class=\"highlight\">index.</span>"],

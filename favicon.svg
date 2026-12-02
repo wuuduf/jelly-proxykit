@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Lanxu Space A"><rect x="7" y="23" width="11" height="25" rx="5.5" fill="#75B8FF"/><rect x="26.5" y="6" width="11" height="52" rx="5.5" fill="#007AFF"/><rect x="46" y="15" width="11" height="36" rx="5.5" fill="#3D9AFF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Jelly ProxyKit">
+  <g transform="translate(8 0) skewX(-14)" fill="#b73b26">
+    <rect x="8" y="24" width="10" height="26" rx="1.5"/>
+    <rect x="25" y="7" width="10" height="49" rx="1.5"/>
+    <rect x="42" y="17" width="10" height="35" rx="1.5"/>
+  </g>
+</svg>
